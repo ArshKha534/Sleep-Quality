@@ -342,11 +342,11 @@
             const resultElement = document.getElementById('result');
             
             if (!hours || !age) {
-                resultElement.innerHTML = "<span style='color: #EF4444;'>⚠️ Please fill out all fields!</span>";
+                resultElement.innerHTML = "<span style='color: #EF4444;'>Please fill out all fields!</span>";
                 return;
             }
 
-            resultElement.innerHTML = "<span style='color: #38BDF8;'>🔄 Syncing with Neural Network...</span>";
+            resultElement.innerHTML = "<span style='color: #38BDF8;'>Syncing with Neural Network...</span>";
 
             // Your running ngrok link
             const colabUrl = "https://online-obnoxious-disabled.ngrok-free.dev"; 
@@ -366,7 +366,7 @@
                 const data = await response.json();
                 resultElement.innerHTML = "<span style='color: #10B981;'>Estimated Sleep Quality: " + data.quality + "</span>";
             } catch (error) {
-                resultElement.innerHTML = "<span style='color: #EF4444;'>❌ Connection failed. Check your Colab server status.</span>";
+                resultElement.innerHTML = "<span style='color: #EF4444;'>Connection failed. Check your Colab server status.</span>";
                 console.error(error);
             }
         }
