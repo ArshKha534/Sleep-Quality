@@ -12,6 +12,7 @@
             --bg-space: #0B0F19;
             --card-dark: #161F30;
             --accent-glow: #38BDF8;
+            --accent-alt: #818CF8;
             --text-main: #F3F4F6;
             --text-muted: #9CA3AF;
         }
@@ -36,7 +37,7 @@
             justify-content: space-between;
             align-items: center;
             padding: 20px 8%;
-            background: rgba(11, 15, 25, 0.8);
+            background: rgba(11, 15, 25, 0.85);
             backdrop-filter: blur(12px);
             position: fixed;
             width: 100%;
@@ -67,7 +68,7 @@
             color: var(--accent-glow);
         }
 
-        /* --- HERO HOME SECTION --- */
+        /* --- SECTIONS --- */
         section {
             padding: 100px 8% 60px 8%;
             min-height: 100vh;
@@ -121,7 +122,7 @@
             box-shadow: 0 6px 24px rgba(56, 189, 248, 0.3);
         }
 
-        /* --- ABOUT AI SECTION (with new graphics) --- */
+        /* --- ABOUT AI SECTION & VISUAL GRAPHICS --- */
         #about-ai {
             background: rgba(22, 31, 48, 0.3);
         }
@@ -134,15 +135,15 @@
 
         .ai-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 25px;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
         }
 
         .ai-card {
             background: var(--card-dark);
             padding: 30px;
             border-radius: 12px;
-            border: 1px solid rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
             display: flex;
             flex-direction: column;
             justify-content: space-between;
@@ -150,12 +151,8 @@
         }
 
         .ai-card:hover {
-            transform: translateY(-5px);
-            border-color: var(--accent-glow);
-        }
-
-        .ai-card-content {
-            margin-bottom: 25px;
+            transform: translateY(-4px);
+            border-color: rgba(56, 189, 248, 0.3);
         }
 
         .ai-card h3 {
@@ -168,75 +165,87 @@
             color: var(--text-muted);
             font-size: 14px;
             line-height: 1.6;
+            margin-bottom: 20px;
         }
 
-        /* --- Inline Graphics Styling --- */
-        .card-graphic {
-            width: 100%;
-            height: 120px;
-            background: rgba(11, 15, 25, 0.5);
+        /* CONTAINER FOR GRAPHICS */
+        .visual-container {
+            background: rgba(11, 15, 25, 0.7);
             border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
             padding: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 180px;
+            position: relative;
+        }
+
+        /* 1. Canvas Neural Network */
+        #nnCanvas {
+            width: 100%;
+            height: 150px;
+            display: block;
+        }
+
+        /* 2. Radar/Spider Chart SVG */
+        .radar-svg {
+            width: 100%;
+            height: 160px;
+        }
+
+        /* 3. 5-Fold Cross Validation Grid */
+        .cv-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            width: 100%;
+        }
+
+        .cv-fold {
+            display: flex;
+            gap: 4px;
+            height: 18px;
+        }
+
+        .cv-block {
+            flex: 1;
+            border-radius: 3px;
+            background: rgba(56, 189, 248, 0.2);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            font-size: 9px;
             display: flex;
             align-items: center;
             justify-content: center;
+            color: rgba(255, 255, 255, 0.6);
+            transition: background 0.3s;
         }
 
-        /* Neural Net Graphic */
-        .nn-graphic {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 20px;
-        }
-        .nn-node {
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-            background: #FFF;
-            opacity: 0.2;
-            position: relative;
-        }
-        .nn-node.active {
-            opacity: 1;
-            background: var(--accent-glow);
-            box-shadow: 0 0 10px var(--accent-glow);
+        .cv-block.test-fold {
+            background: rgba(129, 140, 248, 0.85);
+            border-color: #818CF8;
+            color: #FFF;
+            font-weight: 700;
         }
 
-        /* Feature Cross Graphic */
-        .cross-graphic {
-            position: relative;
-            width: 80px;
-            height: 80px;
-        }
-        .cross-circle {
-            position: absolute;
-            border-radius: 50%;
-            border: 2px solid var(--accent-glow);
-            opacity: 0.3;
-        }
-        .cross-line {
-            position: absolute;
-            background: var(--accent-glow);
-            opacity: 0.5;
-        }
-
-        /* Training Graphic */
-        .train-graphic {
+        .cv-legend {
             display: flex;
-            gap: 5px;
-        }
-        .train-block {
-            width: 15px;
-            height: 40px;
-            border-radius: 3px;
-            background: rgba(255,255,255,0.1);
-        }
-        .train-block.optimize {
-            background: var(--accent-glow);
-            box-shadow: 0 0 10px var(--accent-glow);
+            gap: 15px;
+            font-size: 10px;
+            margin-top: 12px;
+            color: var(--text-muted);
         }
 
-        /* --- PREDICTOR WORKSPACE SECTION --- */
+        .legend-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 2px;
+            display: inline-block;
+            margin-right: 4px;
+        }
+
+        /* --- PREDICTOR WORKSPACE --- */
         #predictor {
             align-items: center;
         }
@@ -363,78 +372,115 @@
         <h2 class="section-title">The Core Technology</h2>
         <div class="ai-grid">
             
-            <!-- Card 1: MLP -->
+            <!-- CARD 1: ANIMATED NEURAL NETWORK CANVAS -->
             <div class="ai-card">
-                <div class="ai-card-content">
+                <div>
                     <h3>MLP Classifier Neural Network</h3>
-                    <p>The system utilizes a Multi-Layer Perceptron (MLP) architecture. Unlike basic linear paths, this neural structure maps multi-dimensional user features across interconnected layers to solve non-linear health patterns.</p>
+                    <p>The system utilizes a Multi-Layer Perceptron (MLP) architecture. Multi-dimensional features pass through interconnected hidden layers to capture non-linear sleep patterns.</p>
                 </div>
-                <!-- Inline Graphic: Neural Network schematic -->
-                <div class="card-graphic">
-                    <div class="nn-graphic">
-                        <div class="nn-col">
-                            <div class="nn-node active" style="top:10px;"></div>
-                            <div class="nn-node active" style="top:30px;"></div>
-                            <div class="nn-node active" style="top:50px;"></div>
-                        </div>
-                        <div class="nn-col">
-                            <div class="nn-node active" style="top:0px;"></div>
-                            <div class="nn-node active" style="top:20px;"></div>
-                            <div class="nn-node" style="top:40px;"></div>
-                            <div class="nn-node active" style="top:60px;"></div>
-                        </div>
-                        <div class="nn-col">
-                            <div class="nn-node active" style="top:10px;"></div>
-                            <div class="nn-node" style="top:30px;"></div>
-                            <div class="nn-node active" style="top:50px;"></div>
-                        </div>
-                        <div class="nn-col">
-                            <div class="nn-node active" style="top:30px;"></div>
-                        </div>
-                    </div>
+                <div class="visual-container">
+                    <canvas id="nnCanvas"></canvas>
                 </div>
             </div>
 
-            <!-- Card 2: Cross Analysis -->
+            <!-- CARD 2: FEATURE CROSS-ANALYSIS RADAR CHART -->
             <div class="ai-card">
-                <div class="ai-card-content">
+                <div>
                     <h3>Feature Cross-Analysis</h3>
-                    <p>Instead of relying purely on hours slept, the engine actively cross-examines key parameters including stress indicators, physical output, cardiovascular baselines, and demographic details to discover hidden sleep strains.</p>
+                    <p>Instead of relying solely on hours slept, the engine actively cross-examines key parameters including stress indicators, physical output, cardiovascular baselines, and demographic details.</p>
                 </div>
-                <!-- Inline Graphic: converging circles/lines -->
-                <div class="card-graphic">
-                    <div class="cross-graphic">
-                        <div class="cross-circle" style="width:80px; height:80px;"></div>
-                        <div class="cross-circle" style="width:60px; height:60px; top:10px; left:10px;"></div>
-                        <div class="cross-circle" style="width:40px; height:40px; top:20px; left:20px;"></div>
-                        <div class="cross-line" style="width:2px; height:80px; left:39px;"></div>
-                        <div class="cross-line" style="width:80px; height:2px; top:39px;"></div>
+                <div class="visual-container">
+                    <svg class="radar-svg" viewBox="0 0 200 160">
+                        <!-- Radar Web Grid Lines -->
+                        <polygon points="100,20 160,55 160,125 100,150 40,125 40,55" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+                        <polygon points="100,40 145,65 145,115 100,135 55,115 55,65" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+                        <polygon points="100,60 130,75 130,105 100,120 70,105 70,75" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+                        
+                        <!-- Axis Lines -->
+                        <line x1="100" y1="85" x2="100" y2="20" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+                        <line x1="100" y1="85" x2="160" y2="55" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+                        <line x1="100" y1="85" x2="160" y2="125" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+                        <line x1="100" y1="85" x2="100" y2="150" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+                        <line x1="100" y1="85" x2="40" y2="125" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+                        <line x1="100" y1="85" x2="40" y2="55" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+
+                        <!-- Data Polygon -->
+                        <polygon points="100,28 152,60 142,118 100,138 52,115 48,58" fill="rgba(56, 189, 248, 0.25)" stroke="#38BDF8" stroke-width="2"/>
+                        
+                        <!-- Vertex Nodes -->
+                        <circle cx="100" cy="28" r="3" fill="#38BDF8"/>
+                        <circle cx="152" cy="60" r="3" fill="#38BDF8"/>
+                        <circle cx="142" cy="118" r="3" fill="#38BDF8"/>
+                        <circle cx="100" cy="138" r="3" fill="#38BDF8"/>
+                        <circle cx="52" cy="115" r="3" fill="#38BDF8"/>
+                        <circle cx="48" cy="58" r="3" fill="#38BDF8"/>
+
+                        <!-- Axis Labels -->
+                        <text x="100" y="12" fill="#9CA3AF" font-size="8" text-anchor="middle">Stress</text>
+                        <text x="172" y="55" fill="#9CA3AF" font-size="8" text-anchor="start">Sleep Duration</text>
+                        <text x="170" y="132" fill="#9CA3AF" font-size="8" text-anchor="start">Physical Activity</text>
+                        <text x="100" y="159" fill="#9CA3AF" font-size="8" text-anchor="middle">Heart Rate</text>
+                        <text x="32" y="132" fill="#9CA3AF" font-size="8" text-anchor="end">Age Baseline</text>
+                        <text x="32" y="55" fill="#9CA3AF" font-size="8" text-anchor="end">Gender</text>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- CARD 3: 5-FOLD CROSS VALIDATION MATRIX -->
+            <div class="ai-card">
+                <div>
+                    <h3>Training & Optimization</h3>
+                    <p>The network underwent hyperparameter optimization via 5-Fold Cross-Validation (GridSearchCV) across demographic cohorts to prevent model overfitting.</p>
+                </div>
+                <div class="visual-container">
+                    <div class="cv-grid">
+                        <div class="cv-fold">
+                            <div class="cv-block test-fold">Test</div>
+                            <div class="cv-block">Train</div>
+                            <div class="cv-block">Train</div>
+                            <div class="cv-block">Train</div>
+                            <div class="cv-block">Train</div>
+                        </div>
+                        <div class="cv-fold">
+                            <div class="cv-block">Train</div>
+                            <div class="cv-block test-fold">Test</div>
+                            <div class="cv-block">Train</div>
+                            <div class="cv-block">Train</div>
+                            <div class="cv-block">Train</div>
+                        </div>
+                        <div class="cv-fold">
+                            <div class="cv-block">Train</div>
+                            <div class="cv-block">Train</div>
+                            <div class="cv-block test-fold">Test</div>
+                            <div class="cv-block">Train</div>
+                            <div class="cv-block">Train</div>
+                        </div>
+                        <div class="cv-fold">
+                            <div class="cv-block">Train</div>
+                            <div class="cv-block">Train</div>
+                            <div class="cv-block">Train</div>
+                            <div class="cv-block test-fold">Test</div>
+                            <div class="cv-block">Train</div>
+                        </div>
+                        <div class="cv-fold">
+                            <div class="cv-block">Train</div>
+                            <div class="cv-block">Train</div>
+                            <div class="cv-block">Train</div>
+                            <div class="cv-block">Train</div>
+                            <div class="cv-block test-fold">Test</div>
+                        </div>
+                    </div>
+                    <div class="cv-legend">
+                        <div><span class="legend-dot" style="background: rgba(56, 189, 248, 0.3);"></span> Training Sets</div>
+                        <div><span class="legend-dot" style="background: #818CF8;"></span> Validation Fold</div>
                     </div>
                 </div>
             </div>
 
-            <!-- Card 3: Training -->
-            <div class="ai-card">
-                <div class="ai-card-content">
-                    <h3>How It Was Trained</h3>
-                    <p>The network underwent rigorous Hyperparameter Optimization via 5-Fold Cross-Validation (GridSearchCV). This methodology adjusted optimization layers, learning step decays, and weight constraints against comprehensive sleep registry cohorts.</p>
-                </div>
-                <!-- Inline Graphic: training folds optimization graph -->
-                <div class="card-graphic">
-                    <div class="train-graphic">
-                        <div class="train-block"></div>
-                        <div class="train-block optimize" style="height:30px; margin-top:10px;"></div>
-                        <div class="train-block optimize"></div>
-                        <div class="train-block" style="height:25px; margin-top:15px;"></div>
-                        <div class="train-block"></div>
-                    </div>
-                </div>
-            </div>
-            
         </div>
     </section>
 
-    <!-- SECTION 3: THE ACTUAL GATEWAY / PREDICTOR -->
+    <!-- SECTION 3: PREDICTOR WORKSPACE -->
     <section id="predictor">
         <h2 class="section-title" style="margin-bottom: 20px;">Predictor Gateway</h2>
         <div class="workspace-card">
@@ -475,6 +521,7 @@
     </footer>
 
     <script>
+        // --- PREDICTION BACKEND API FETCH ---
         async function getPrediction() {
             const hours = document.getElementById('hours').value;
             const gender = document.getElementById('gender').value;
@@ -489,11 +536,10 @@
 
             resultElement.innerHTML = "<span style='color: #38BDF8;'>🔄 Syncing with Neural Network...</span>";
 
-            // Your running ngrok link
-            const colabUrl = "https://sqpai-backend.onrender.com"; 
+            const renderUrl = "https://sqpai-backend.onrender.com"; 
 
             try {
-                const response = await fetch(colabUrl + "/predict", {
+                const response = await fetch(renderUrl + "/predict", {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ 
@@ -507,10 +553,131 @@
                 const data = await response.json();
                 resultElement.innerHTML = "<span style='color: #10B981;'>Estimated Sleep Quality: " + data.quality + "</span>";
             } catch (error) {
-                resultElement.innerHTML = "<span style='color: #EF4444;'>❌ Connection failed. Check your Colab server status.</span>";
+                resultElement.innerHTML = "<span style='color: #EF4444;'>❌ Connection failed. Check server status.</span>";
                 console.error(error);
             }
         }
+
+        // --- ANIMATED NEURAL NETWORK CANVAS ---
+        const canvas = document.getElementById('nnCanvas');
+        const ctx = canvas.getContext('2d');
+
+        function resizeCanvas() {
+            if (!canvas.parentElement) return;
+            canvas.width = canvas.parentElement.clientWidth;
+            canvas.height = 150;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        // Network Layer Architecture [Input (4), Hidden 1 (5), Hidden 2 (4), Output (1)]
+        const layers = [4, 5, 4, 1];
+        let nodes = [];
+        let pulses = [];
+
+        function initNodes() {
+            nodes = [];
+            const layerGap = canvas.width / (layers.length + 1);
+            
+            layers.forEach((count, lIdx) => {
+                const x = layerGap * (lIdx + 1);
+                const nodeGap = canvas.height / (count + 1);
+                
+                for (let nIdx = 0; nIdx < count; nIdx++) {
+                    const y = nodeGap * (nIdx + 1);
+                    nodes.push({ x, y, layer: lIdx, radius: 5 });
+                }
+            });
+        }
+        initNodes();
+
+        function addPulse() {
+            const startNodes = nodes.filter(n => n.layer === 0);
+            if (startNodes.length === 0) return;
+            
+            const start = startNodes[Math.floor(Math.random() * startNodes.length)];
+            const nextNodes = nodes.filter(n => n.layer === 1);
+            const target = nextNodes[Math.floor(Math.random() * nextNodes.length)];
+            
+            pulses.push({
+                x: start.x,
+                y: start.y,
+                startX: start.x,
+                startY: start.y,
+                targetX: target.x,
+                targetY: target.y,
+                progress: 0,
+                layer: 0
+            });
+        }
+
+        setInterval(addPulse, 350);
+
+        function drawNN() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Draw Layer Connections
+            nodes.forEach(n1 => {
+                nodes.forEach(n2 => {
+                    if (n2.layer === n1.layer + 1) {
+                        ctx.beginPath();
+                        ctx.moveTo(n1.x, n1.y);
+                        ctx.lineTo(n2.x, n2.y);
+                        ctx.strokeStyle = 'rgba(56, 189, 248, 0.18)';
+                        ctx.lineWidth = 1;
+                        ctx.stroke();
+                    }
+                });
+            });
+
+            // Update & Render Signal Pulses
+            for (let i = pulses.length - 1; i >= 0; i--) {
+                let p = pulses[i];
+                p.progress += 0.04;
+                p.x = p.startX + (p.targetX - p.startX) * p.progress;
+                p.y = p.startY + (p.targetY - p.startY) * p.progress;
+
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, 3, 0, Math.PI * 2);
+                ctx.fillStyle = '#38BDF8';
+                ctx.shadowColor = '#38BDF8';
+                ctx.shadowBlur = 8;
+                ctx.fill();
+                ctx.shadowBlur = 0; // Reset shadow
+
+                if (p.progress >= 1) {
+                    if (p.layer < layers.length - 2) {
+                        const nextLayerNodes = nodes.filter(n => n.layer === p.layer + 2);
+                        const nextTarget = nextLayerNodes[Math.floor(Math.random() * nextLayerNodes.length)];
+                        pulses.push({
+                            x: p.targetX,
+                            y: p.targetY,
+                            startX: p.targetX,
+                            startY: p.targetY,
+                            targetX: nextTarget.x,
+                            targetY: nextTarget.y,
+                            progress: 0,
+                            layer: p.layer + 1
+                        });
+                    }
+                    pulses.splice(i, 1);
+                }
+            }
+
+            // Draw Layer Nodes
+            nodes.forEach(n => {
+                ctx.beginPath();
+                ctx.arc(n.x, n.y, n.radius, 0, Math.PI * 2);
+                ctx.fillStyle = n.layer === 3 ? '#818CF8' : '#161F30';
+                ctx.strokeStyle = '#38BDF8';
+                ctx.lineWidth = 1.5;
+                ctx.fill();
+                ctx.stroke();
+            });
+
+            requestAnimationFrame(drawNN);
+        }
+        drawNN();
     </script>
 </body>
 </html>
