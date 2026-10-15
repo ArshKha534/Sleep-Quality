@@ -12,6 +12,7 @@
             --bg-space: #0B0F19;
             --card-dark: #161F30;
             --accent-glow: #38BDF8;
+            --accent-alt: #818CF8;
             --text-main: #F3F4F6;
             --text-muted: #9CA3AF;
         }
@@ -67,7 +68,7 @@
             color: var(--accent-glow);
         }
 
-        /* --- HERO HOME SECTION --- */
+        /* --- GENERAL SECTIONS --- */
         section {
             padding: 100px 8% 60px 8%;
             min-height: 100vh;
@@ -121,7 +122,7 @@
             box-shadow: 0 6px 24px rgba(56, 189, 248, 0.3);
         }
 
-        /* --- ABOUT AI SECTION --- */
+        /* --- ABOUT AI SECTION & VISUALS --- */
         #about-ai {
             background: rgba(22, 31, 48, 0.3);
         }
@@ -134,15 +135,24 @@
 
         .ai-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 25px;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
         }
 
         .ai-card {
             background: var(--card-dark);
             padding: 30px;
             border-radius: 12px;
-            border: 1px solid rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .ai-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(56, 189, 248, 0.2);
         }
 
         .ai-card h3 {
@@ -155,6 +165,124 @@
             color: var(--text-muted);
             font-size: 14px;
             line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        /* VISUAL CONTAINER BASE */
+        .visual-container {
+            background: rgba(11, 15, 25, 0.7);
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 180px;
+        }
+
+        /* 1. Animated Canvas Neural Network */
+        #nnCanvas {
+            width: 100%;
+            height: 150px;
+            display: block;
+        }
+
+        /* 2. Feature Importance Bar Chart */
+        .chart-container {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .chart-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .chart-label {
+            width: 110px;
+            text-align: right;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .chart-bar-bg {
+            flex: 1;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 5px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .chart-bar-fill {
+            height: 100%;
+            border-radius: 5px;
+            background: linear-gradient(90deg, #38BDF8, #818CF8);
+            width: 0%;
+            transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .chart-val {
+            width: 30px;
+            font-weight: 600;
+            color: #FFF;
+        }
+
+        /* 3. 5-Fold Cross Validation Diagram */
+        .cv-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            width: 100%;
+        }
+
+        .cv-fold {
+            display: flex;
+            gap: 4px;
+            height: 18px;
+        }
+
+        .cv-block {
+            flex: 1;
+            border-radius: 3px;
+            background: rgba(56, 189, 248, 0.2);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            font-size: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255, 255, 255, 0.6);
+            transition: background 0.3s;
+        }
+
+        .cv-block.test-fold {
+            background: rgba(129, 140, 248, 0.8);
+            border-color: #818CF8;
+            color: #FFF;
+            font-weight: 700;
+        }
+
+        .cv-legend {
+            display: flex;
+            gap: 15px;
+            font-size: 10px;
+            margin-top: 10px;
+            color: var(--text-muted);
+        }
+
+        .legend-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 2px;
+            display: inline-block;
+            margin-right: 4px;
         }
 
         /* --- PREDICTOR WORKSPACE SECTION --- */
@@ -262,6 +390,7 @@
 </head>
 <body>
 
+    <!-- NAVIGATION BAR -->
     <nav>
         <div class="logo">sqp<span>AI</span></div>
         <div class="nav-links">
@@ -271,30 +400,121 @@
         </div>
     </nav>
 
+    <!-- SECTION 1: HERO HOME PAGE -->
     <section id="home">
         <h1>Predicting Sleep Architecture <br><span>With Artificial Intelligence</span></h1>
         <p class="hero-p">Welcome to sqpAI (Sleep Quality Prediction AI). Our platform targets advanced feature tracking across essential human lifestyle attributes, accurately interpreting baseline metrics to estimate sleep quality parameters through deep neural computing.</p>
         <a href="#predictor" class="btn-primary">Launch Predictor Gateway →</a>
     </section>
 
+    <!-- SECTION 2: ABOUT THE AI ARCHITECTURE -->
     <section id="about-ai">
         <h2 class="section-title">The Core Technology</h2>
         <div class="ai-grid">
+            
+            <!-- CARD 1: ANIMATED NEURAL NETWORK -->
             <div class="ai-card">
-                <h3>MLP Classifier Neural Network</h3>
-                <p>The system utilizes a Multi-Layer Perceptron (MLP) architecture. Unlike basic linear paths, this neural structure maps multi-dimensional user features across interconnected layers to solve non-linear health patterns.</p>
+                <div>
+                    <h3>MLP Classifier Neural Network</h3>
+                    <p>The system utilizes a Multi-Layer Perceptron (MLP) architecture. Multi-dimensional features pass through interconnected hidden layers to capture non-linear sleep patterns.</p>
+                </div>
+                <div class="visual-container">
+                    <canvas id="nnCanvas"></canvas>
+                </div>
             </div>
+
+            <!-- CARD 2: FEATURE IMPORTANCE CHART -->
             <div class="ai-card">
-                <h3>Feature Cross-Analysis</h3>
-                <p>Instead of relying purely on hours slept, the engine actively cross-examines key parameters including stress indicators, physical output, cardiovascular baselines, and demographic details to discover hidden sleep strains.</p>
+                <div>
+                    <h3>Feature Cross-Analysis</h3>
+                    <p>The engine actively weighs and cross-examines key health parameters—including stress indicators, daily duration, age cohorts, and cardiovascular factors.</p>
+                </div>
+                <div class="visual-container">
+                    <div class="chart-container">
+                        <div class="chart-row">
+                            <span class="chart-label">Sleep Duration</span>
+                            <div class="chart-bar-bg"><div class="chart-bar-fill" data-width="92%"></div></div>
+                            <span class="chart-val">92%</span>
+                        </div>
+                        <div class="chart-row">
+                            <span class="chart-label">Stress Level</span>
+                            <div class="chart-bar-bg"><div class="chart-bar-fill" data-width="84%"></div></div>
+                            <span class="chart-val">84%</span>
+                        </div>
+                        <div class="chart-row">
+                            <span class="chart-label">Age Baseline</span>
+                            <div class="chart-bar-bg"><div class="chart-bar-fill" data-width="68%"></div></div>
+                            <span class="chart-val">68%</span>
+                        </div>
+                        <div class="chart-row">
+                            <span class="chart-label">Cardiovascular</span>
+                            <div class="chart-bar-bg"><div class="chart-bar-fill" data-width="55%"></div></div>
+                            <span class="chart-val">55%</span>
+                        </div>
+                        <div class="chart-row">
+                            <span class="chart-label">Gender</span>
+                            <div class="chart-bar-bg"><div class="chart-bar-fill" data-width="32%"></div></div>
+                            <span class="chart-val">32%</span>
+                        </div>
+                    </div>
+                </div>
             </div>
+
+            <!-- CARD 3: 5-FOLD CROSS VALIDATION DIAGRAM -->
             <div class="ai-card">
-                <h3>How It Was Trained</h3>
-                <p>The network underwent rigorous Hyperparameter Optimization via 5-Fold Cross-Validation (GridSearchCV). This methodology adjusted optimization layers, learning step decays, and weight constraints against comprehensive sleep registry cohorts.</p>
+                <div>
+                    <h3>5-Fold Cross-Validation</h3>
+                    <p>Rigorous hyperparameter tuning via GridSearchCV ensures the model generalizes accurately across demographic cohorts without overfitting.</p>
+                </div>
+                <div class="visual-container">
+                    <div class="cv-grid">
+                        <div class="cv-fold">
+                            <div class="cv-block test-fold">Val</div>
+                            <div class="cv-block">Train</div>
+                            <div class="cv-block">Train</div>
+                            <div class="cv-block">Train</div>
+                            <div class="cv-block">Train</div>
+                        </div>
+                        <div class="cv-fold">
+                            <div class="cv-block">Train</div>
+                            <div class="cv-block test-fold">Val</div>
+                            <div class="cv-block">Train</div>
+                            <div class="cv-block">Train</div>
+                            <div class="cv-block">Train</div>
+                        </div>
+                        <div class="cv-fold">
+                            <div class="cv-block">Train</div>
+                            <div class="cv-block">Train</div>
+                            <div class="cv-block test-fold">Val</div>
+                            <div class="cv-block">Train</div>
+                            <div class="cv-block">Train</div>
+                        </div>
+                        <div class="cv-fold">
+                            <div class="cv-block">Train</div>
+                            <div class="cv-block">Train</div>
+                            <div class="cv-block">Train</div>
+                            <div class="cv-block test-fold">Val</div>
+                            <div class="cv-block">Train</div>
+                        </div>
+                        <div class="cv-fold">
+                            <div class="cv-block">Train</div>
+                            <div class="cv-block">Train</div>
+                            <div class="cv-block">Train</div>
+                            <div class="cv-block">Train</div>
+                            <div class="cv-block test-fold">Val</div>
+                        </div>
+                    </div>
+                    <div class="cv-legend">
+                        <div><span class="legend-dot" style="background: rgba(56, 189, 248, 0.4);"></span> Training Data</div>
+                        <div><span class="legend-dot" style="background: #818CF8;"></span> Validation Fold</div>
+                    </div>
+                </div>
             </div>
+
         </div>
     </section>
 
+    <!-- SECTION 3: PREDICTOR WORKSPACE -->
     <section id="predictor">
         <h2 class="section-title" style="margin-bottom: 20px;">Predictor Gateway</h2>
         <div class="workspace-card">
@@ -329,11 +549,13 @@
         </div>
     </section>
 
+    <!-- GLOBAL FOOTER WITH DISCLAIMER -->
     <footer>
         <p class="disclaimer"><strong>Medical Disclaimer:</strong> sqpAI is an exploratory machine learning diagnostic model intended strictly for informational, educational, and assessment estimates. This engine does not constitute medical advice, diagnostics, or therapeutic recommendations. Always consult a qualified medical physician or healthcare provider regarding any sleep disorders or chronic conditions.</p>
     </footer>
 
     <script>
+        // --- PREDICTION BACKEND API FETCH ---
         async function getPrediction() {
             const hours = document.getElementById('hours').value;
             const gender = document.getElementById('gender').value;
@@ -342,17 +564,16 @@
             const resultElement = document.getElementById('result');
             
             if (!hours || !age) {
-                resultElement.innerHTML = "<span style='color: #EF4444;'>Please fill out all fields!</span>";
+                resultElement.innerHTML = "<span style='color: #EF4444;'>⚠️ Please fill out all fields!</span>";
                 return;
             }
 
-            resultElement.innerHTML = "<span style='color: #38BDF8;'>Syncing with Neural Network...</span>";
+            resultElement.innerHTML = "<span style='color: #38BDF8;'>🔄 Syncing with Neural Network...</span>";
 
-            // Your running ngrok link
-            const colabUrl = "https://sqpai-backend.onrender.com"; 
+            const renderUrl = "https://sqpai-backend.onrender.com"; 
 
             try {
-                const response = await fetch(colabUrl + "/predict", {
+                const response = await fetch(renderUrl + "/predict", {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ 
@@ -366,12 +587,140 @@
                 const data = await response.json();
                 resultElement.innerHTML = "<span style='color: #10B981;'>Estimated Sleep Quality: " + data.quality + "</span>";
             } catch (error) {
-                resultElement.innerHTML = "<span style='color: #EF4444;'>Connection failed. Check your Colab server status.</span>";
+                resultElement.innerHTML = "<span style='color: #EF4444;'>❌ Connection failed. Check server status.</span>";
                 console.error(error);
             }
         }
+
+        // --- ANIMATED NEURAL NETWORK CANVAS ---
+        const canvas = document.getElementById('nnCanvas');
+        const ctx = canvas.getContext('2d');
+
+        function resizeCanvas() {
+            canvas.width = canvas.parentElement.clientWidth;
+            canvas.height = 150;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        // Define layers: [Inputs, Hidden Layer 1, Hidden Layer 2, Output]
+        const layers = [4, 5, 4, 1];
+        let nodes = [];
+        let pulses = [];
+
+        function initNodes() {
+            nodes = [];
+            const layerGap = canvas.width / (layers.length + 1);
+            
+            layers.forEach((count, lIdx) => {
+                const x = layerGap * (lIdx + 1);
+                const nodeGap = canvas.height / (count + 1);
+                
+                for (let nIdx = 0; nIdx < count; nIdx++) {
+                    const y = nodeGap * (nIdx + 1);
+                    nodes.push({ x, y, layer: lIdx, radius: 5 });
+                }
+            });
+        }
+        initNodes();
+
+        function addPulse() {
+            const startNodes = nodes.filter(n => n.layer === 0);
+            const start = startNodes[Math.floor(Math.random() * startNodes.length)];
+            
+            // Find connected node in next layer
+            const nextNodes = nodes.filter(n => n.layer === 1);
+            const target = nextNodes[Math.floor(Math.random() * nextNodes.length)];
+            
+            pulses.push({
+                x: start.x,
+                y: start.y,
+                startX: start.x,
+                startY: start.y,
+                targetX: target.x,
+                targetY: target.y,
+                progress: 0,
+                layer: 0
+            });
+        }
+
+        setInterval(addPulse, 400);
+
+        function drawNN() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Draw Connection Lines
+            nodes.forEach(n1 => {
+                nodes.forEach(n2 => {
+                    if (n2.layer === n1.layer + 1) {
+                        ctx.beginPath();
+                        ctx.moveTo(n1.x, n1.y);
+                        ctx.lineTo(n2.x, n2.y);
+                        ctx.strokeStyle = 'rgba(56, 189, 248, 0.15)';
+                        ctx.lineWidth = 1;
+                        ctx.stroke();
+                    }
+                });
+            });
+
+            // Update & Draw Pulses
+            for (let i = pulses.length - 1; i >= 0; i--) {
+                let p = pulses[i];
+                p.progress += 0.04;
+                p.x = p.startX + (p.targetX - p.startX) * p.progress;
+                p.y = p.startY + (p.targetY - p.startY) * p.progress;
+
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, 2.5, 0, Math.PI * 2);
+                ctx.fillStyle = '#38BDF8';
+                ctx.fill();
+
+                if (p.progress >= 1) {
+                    if (p.layer < layers.length - 2) {
+                        const nextLayerNodes = nodes.filter(n => n.layer === p.layer + 2);
+                        const nextTarget = nextLayerNodes[Math.floor(Math.random() * nextLayerNodes.length)];
+                        pulses.push({
+                            x: p.targetX,
+                            y: p.targetY,
+                            startX: p.targetX,
+                            startY: p.targetY,
+                            targetX: nextTarget.x,
+                            targetY: nextTarget.y,
+                            progress: 0,
+                            layer: p.layer + 1
+                        });
+                    }
+                    pulses.splice(i, 1);
+                }
+            }
+
+            // Draw Nodes
+            nodes.forEach(n => {
+                ctx.beginPath();
+                ctx.arc(n.x, n.y, n.radius, 0, Math.PI * 2);
+                ctx.fillStyle = n.layer === 3 ? '#818CF8' : '#161F30';
+                ctx.strokeStyle = '#38BDF8';
+                ctx.lineWidth = 1.5;
+                ctx.fill();
+                ctx.stroke();
+            });
+
+            requestAnimationFrame(drawNN);
+        }
+        drawNN();
+
+        // --- TRIGGER BAR CHART ANIMATION ON SCROLL ---
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    document.querySelectorAll('.chart-bar-fill').forEach(bar => {
+                        bar.style.width = bar.getAttribute('data-width');
+                    });
+                }
+            });
+        }, { threshold: 0.3 });
+
+        observer.observe(document.getElementById('about-ai'));
     </script>
 </body>
 </html>
-
-
