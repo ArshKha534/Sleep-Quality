@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>sqpAI | Scan &amp; Share</title>
+    <meta name="description" content="Scan the sqpAI QR code to open the Sleep Quality Prediction AI on your phone.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-space: #0B0F19;
+            --card-dark: #161F30;
+            --accent-glow: #38BDF8;
+            --accent-alt: #818CF8;
+            --text-main: #F3F4F6;
+            --text-muted: #9CA3AF;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-space);
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+
+        /* --- NAVIGATION (shared with index.html) --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: rgba(11, 15, 25, 0.85);
+            backdrop-filter: blur(12px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: 700;
+            color: #FFF;
+            letter-spacing: -0.5px;
+            text-decoration: none;
+        }
+
+        .logo span { color: var(--accent-glow); }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            margin-left: 30px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--accent-glow);
+        }
+
+        /* --- STARFIELD BACKDROP --- */
+        #stars {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* --- SCAN SECTION --- */
+        #scan {
+            position: relative;
+            z-index: 1;
+            min-height: 100vh;
+            padding: 120px 8% 80px 8%;
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            align-items: center;
+            gap: 60px;
+            background:
+                radial-gradient(circle at 78% 45%, rgba(56, 189, 248, 0.10) 0%, transparent 45%),
+                radial-gradient(circle at 15% 85%, rgba(129, 140, 248, 0.07) 0%, transparent 40%);
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--accent-glow);
+            background: rgba(56, 189, 248, 0.08);
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            padding: 6px 14px;
+            border-radius: 999px;
+            margin-bottom: 24px;
+        }
+
+        .eyebrow .pulse-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--accent-glow);
+            box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.6);
+            animation: ping 2s infinite;
+        }
+
+        @keyframes ping {
+            0%   { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.6); }
+            70%  { box-shadow: 0 0 0 8px rgba(56, 189, 248, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0); }
+        }
+
+        h1 {
+            font-size: 48px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+
+        h1 span {
+            background: linear-gradient(to right, #FFF, var(--accent-glow));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-p {
+            font-size: 18px;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 36px;
+            max-width: 560px;
+        }
+
+        /* Steps */
+        .steps {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-bottom: 38px;
+            counter-reset: step;
+        }
+
+        .steps li {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            color: var(--text-main);
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .steps li::before {
+            counter-increment: step;
+            content: counter(step);
+            flex: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: grid;
+            place-items: center;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--accent-glow);
+            background: var(--card-dark);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+        }
+
+        .steps li small {
+            display: block;
+            color: var(--text-muted);
+            font-size: 13px;
+            font-weight: 400;
+            margin-top: 2px;
+        }
+
+        /* Buttons */
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .btn-primary, .btn-ghost {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 15px;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s, color 0.2s;
+        }
+
+        .btn-primary {
+            background: var(--accent-glow);
+            color: #0B0F19;
+            box-shadow: 0 4px 20px rgba(56, 189, 248, 0.2);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 24px rgba(56, 189, 248, 0.3);
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--text-main);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .btn-ghost:hover {
+            border-color: rgba(56, 189, 248, 0.5);
+            color: var(--accent-glow);
+            transform: translateY(-2px);
+        }
+
+        .btn-primary:focus-visible, .btn-ghost:focus-visible, .nav-links a:focus-visible {
+            outline: 2px solid var(--accent-glow);
+            outline-offset: 3px;
+        }
+
+        .copy-status {
+            min-height: 20px;
+            margin-top: 14px;
+            font-size: 13px;
+            color: #10B981;
+        }
+
+        /* --- QR STAGE --- */
+        .qr-stage {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-self: center;
+        }
+
+        /* Orbit rings behind the card */
+        .orbit {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            border-radius: 50%;
+            border: 1px dashed rgba(56, 189, 248, 0.14);
+            transform: translate(-50%, -58%);
+            pointer-events: none;
+        }
+
+        .orbit.o1 { width: 460px; height: 460px; animation: spin 60s linear infinite; }
+        .orbit.o2 { width: 580px; height: 580px; border-color: rgba(129, 140, 248, 0.10); animation: spin 90s linear infinite reverse; }
+
+        .orbit::after {
+            content: "";
+            position: absolute;
+            top: -4px;
+            left: 50%;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent-glow);
+            box-shadow: 0 0 12px var(--accent-glow);
+        }
+
+        .orbit.o2::after { background: var(--accent-alt); box-shadow: 0 0 12px var(--accent-alt); }
+
+        @keyframes spin { to { transform: translate(-50%, -58%) rotate(360deg); } }
+
+        /* Animated gradient border */
+        .qr-frame {
+            position: relative;
+            padding: 2px;
+            border-radius: 24px;
+            background: conic-gradient(from var(--angle, 0deg), rgba(56,189,248,0.9), rgba(129,140,248,0.9), rgba(56,189,248,0.05) 40%, rgba(56,189,248,0.05) 60%, rgba(56,189,248,0.9));
+            animation: rotate-border 6s linear infinite;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45), 0 0 60px rgba(56, 189, 248, 0.12);
+        }
+
+        @property --angle {
+            syntax: '<angle>';
+            initial-value: 0deg;
+            inherits: false;
+        }
+
+        @keyframes rotate-border { to { --angle: 360deg; } }
+
+        .qr-card {
+            background: var(--card-dark);
+            border-radius: 22px;
+            padding: 28px;
+            text-align: center;
+        }
+
+        .qr-card-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .qr-card-head .logo { font-size: 16px; }
+
+        .live-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #10B981;
+        }
+
+        .live-tag::before {
+            content: "";
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #10B981;
+            box-shadow: 0 0 8px #10B981;
+        }
+
+        /* The scannable tile — kept light with a full quiet zone so every camera can read it */
+        .qr-tile {
+            position: relative;
+            width: 280px;
+            height: 280px;
+            border-radius: 16px;
+            background: #F8FAFC;
+            overflow: hidden;
+        }
+
+        .qr-tile svg {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        .qr-tile .modules { fill: #0B0F19; }
+
+        /* Scanner corner brackets */
+        .bracket {
+            position: absolute;
+            width: 34px;
+            height: 34px;
+            border: 3px solid var(--accent-glow);
+            filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.7));
+            pointer-events: none;
+        }
+
+        .bracket.tl { top: -10px;    left: -10px;  border-right: none; border-bottom: none; border-top-left-radius: 12px; }
+        .bracket.tr { top: -10px;    right: -10px; border-left: none;  border-bottom: none; border-top-right-radius: 12px; }
+        .bracket.bl { bottom: -10px; left: -10px;  border-right: none; border-top: none;    border-bottom-left-radius: 12px; }
+        .bracket.br { bottom: -10px; right: -10px; border-left: none;  border-top: none;    border-bottom-right-radius: 12px; }
+
+        .qr-wrap {
+            position: relative;
+            display: inline-block;
+            margin: 6px;
+        }
+
+        /* Sweeping scan line */
+        .scan-line {
+            position: absolute;
+            left: 6%;
+            right: 6%;
+            height: 2px;
+            top: 0;
+            background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.55), transparent);
+            box-shadow: 0 0 10px rgba(56, 189, 248, 0.45);
+            animation: sweep 3.2s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes sweep {
+            0%   { top: 4%;  opacity: 0; }
+            10%  { opacity: 1; }
+            90%  { opacity: 1; }
+            100% { top: 96%; opacity: 0; }
+        }
+
+        .qr-wrap:hover .scan-line { animation-play-state: paused; opacity: 0; }
+
+        .qr-caption {
+            margin-top: 22px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .qr-caption span {
+            display: block;
+            margin-top: 4px;
+            font-size: 12px;
+            font-weight: 400;
+            color: var(--text-muted);
+        }
+
+        /* --- FOOTER & DISCLAIMER (shared with index.html) --- */
+        footer {
+            position: relative;
+            z-index: 1;
+            padding: 40px 8%;
+            background: #060911;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            text-align: center;
+        }
+
+        .disclaimer {
+            font-size: 12px;
+            color: #4B5563;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 900px) {
+            #scan {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 70px;
+                padding-top: 110px;
+            }
+            .hero-p { margin-left: auto; margin-right: auto; }
+            .steps { align-items: center; }
+            .steps li { text-align: left; width: 100%; max-width: 340px; }
+            .actions { justify-content: center; }
+            .qr-stage { order: -1; }
+            h1 { font-size: 38px; }
+            .orbit.o1 { width: 380px; height: 380px; }
+            .orbit.o2 { width: 470px; height: 470px; }
+        }
+
+        @media (max-width: 560px) {
+            nav { padding: 18px 6%; }
+            .nav-links a { margin-left: 16px; font-size: 13px; }
+            .nav-links a.hide-sm { display: none; }
+            #scan { padding-left: 6%; padding-right: 6%; }
+            .qr-tile { width: 230px; height: 230px; }
+            .qr-card { padding: 22px; }
+            h1 { font-size: 32px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; }
+            .scan-line { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="stars" aria-hidden="true"></canvas>
+
+    <!-- NAVIGATION BAR -->
+    <nav>
+        <a class="logo" href="index.html">sqp<span>AI</span></a>
+        <div class="nav-links">
+            <a href="index.html#home">Home</a>
+            <a href="index.html#about-ai" class="hide-sm">About the AI</a>
+            <a href="index.html#predictor" class="hide-sm">Predictor Gateway</a>
+            <a href="qr.html" class="active" aria-current="page">Scan &amp; Share</a>
+        </div>
+    </nav>
+
+    <!-- SCAN & SHARE -->
+    <section id="scan">
+        <div class="scan-copy">
+            <div class="eyebrow"><span class="pulse-dot"></span> Mobile Access</div>
+            <h1>Take sqpAI <br><span>Wherever You Sleep</span></h1>
+            <p class="hero-p">Point your phone's camera at the code to open sqpAI on the go. Check your sleep quality from your bedside, or share the code so friends and family can try it too.</p>
+
+            <ol class="steps">
+                <li><div>Open your camera<small>Any modern iPhone or Android camera works. No app needed.</small></div></li>
+                <li><div>Aim at the code<small>Hold it steady for a second until a link pops up.</small></div></li>
+                <li><div>Tap the link<small>sqpAI opens right in your mobile browser.</small></div></li>
+            </ol>
+
+            <div class="actions">
+                <a class="btn-primary" href="https://scan.page/p/oP2jAJ" target="_blank" rel="noopener">Open Link →</a>
+                <button class="btn-ghost" type="button" id="downloadBtn">↓ Download QR</button>
+                <button class="btn-ghost" type="button" id="copyBtn">Copy Link</button>
+            </div>
+            <div class="copy-status" id="copyStatus" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="qr-stage">
+            <div class="orbit o1" aria-hidden="true"></div>
+            <div class="orbit o2" aria-hidden="true"></div>
+
+            <div class="qr-frame">
+                <div class="qr-card">
+                    <div class="qr-card-head">
+                        <span class="logo">sqp<span>AI</span></span>
+                        <span class="live-tag">Ready to scan</span>
+                    </div>
+
+                    <div class="qr-wrap">
+                        <div class="qr-tile">
+                            <svg id="qrSvg" viewBox="0 0 33 33" shape-rendering="crispEdges" role="img" aria-label="QR code that opens sqpAI">
+                                <rect width="33" height="33" fill="#F8FAFC"/>
+                                <path class="modules" d="M4 4h7v1h-7zM12 4h1v1h-1zM18 4h1v1h-1zM20 4h1v1h-1zM22 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM14 5h2v1h-2zM17 5h2v1h-2zM20 5h1v1h-1zM22 5h1v1h-1zM28 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM12 6h6v1h-6zM19 6h1v1h-1zM22 6h1v1h-1zM24 6h3v1h-3zM28 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM13 7h2v1h-2zM17 7h2v1h-2zM22 7h1v1h-1zM24 7h3v1h-3zM28 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM15 8h1v1h-1zM17 8h1v1h-1zM22 8h1v1h-1zM24 8h3v1h-3zM28 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h2v1h-2zM20 9h1v1h-1zM22 9h1v1h-1zM28 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h7v1h-7zM16 11h1v1h-1zM19 11h2v1h-2zM4 12h1v1h-1zM6 12h1v1h-1zM10 12h2v1h-2zM13 12h1v1h-1zM15 12h2v1h-2zM18 12h3v1h-3zM23 12h1v1h-1zM26 12h1v1h-1zM28 12h1v1h-1zM4 13h3v1h-3zM8 13h2v1h-2zM11 13h1v1h-1zM13 13h2v1h-2zM17 13h1v1h-1zM19 13h2v1h-2zM22 13h2v1h-2zM25 13h1v1h-1zM27 13h2v1h-2zM4 14h1v1h-1zM7 14h2v1h-2zM10 14h1v1h-1zM14 14h3v1h-3zM19 14h1v1h-1zM21 14h2v1h-2zM25 14h2v1h-2zM28 14h1v1h-1zM6 15h1v1h-1zM8 15h2v1h-2zM12 15h1v1h-1zM15 15h1v1h-1zM18 15h1v1h-1zM21 15h2v1h-2zM25 15h1v1h-1zM4 16h1v1h-1zM7 16h2v1h-2zM10 16h1v1h-1zM12 16h2v1h-2zM15 16h2v1h-2zM19 16h2v1h-2zM22 16h1v1h-1zM28 16h1v1h-1zM5 17h2v1h-2zM11 17h2v1h-2zM14 17h1v1h-1zM17 17h1v1h-1zM19 17h2v1h-2zM22 17h2v1h-2zM27 17h2v1h-2zM4 18h2v1h-2zM7 18h1v1h-1zM9 18h2v1h-2zM12 18h2v1h-2zM15 18h2v1h-2zM19 18h4v1h-4zM25 18h2v1h-2zM28 18h1v1h-1zM6 19h2v1h-2zM9 19h1v1h-1zM11 19h1v1h-1zM15 19h1v1h-1zM18 19h1v1h-1zM21 19h1v1h-1zM23 19h3v1h-3zM4 20h5v1h-5zM10 20h2v1h-2zM13 20h2v1h-2zM16 20h2v1h-2zM19 20h6v1h-6zM27 20h1v1h-1zM12 21h1v1h-1zM14 21h1v1h-1zM16 21h1v1h-1zM18 21h3v1h-3zM24 21h1v1h-1zM28 21h1v1h-1zM4 22h7v1h-7zM12 22h2v1h-2zM15 22h1v1h-1zM17 22h2v1h-2zM20 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM28 22h1v1h-1zM4 23h1v1h-1zM10 23h1v1h-1zM19 23h2v1h-2zM24 23h1v1h-1zM28 23h1v1h-1zM4 24h1v1h-1zM6 24h3v1h-3zM10 24h1v1h-1zM14 24h3v1h-3zM18 24h7v1h-7zM27 24h1v1h-1zM4 25h1v1h-1zM6 25h3v1h-3zM10 25h1v1h-1zM13 25h1v1h-1zM16 25h1v1h-1zM18 25h1v1h-1zM20 25h2v1h-2zM24 25h1v1h-1zM26 25h2v1h-2zM4 26h1v1h-1zM6 26h3v1h-3zM10 26h1v1h-1zM12 26h1v1h-1zM14 26h3v1h-3zM18 26h1v1h-1zM21 26h1v1h-1zM23 26h3v1h-3zM27 26h2v1h-2zM4 27h1v1h-1zM10 27h1v1h-1zM15 27h1v1h-1zM20 27h5v1h-5zM4 28h7v1h-7zM12 28h3v1h-3zM16 28h1v1h-1zM19 28h3v1h-3zM25 28h1v1h-1zM28 28h1v1h-1z"/>
+                            </svg>
+                            <div class="scan-line" aria-hidden="true"></div>
+                        </div>
+                        <span class="bracket tl" aria-hidden="true"></span>
+                        <span class="bracket tr" aria-hidden="true"></span>
+                        <span class="bracket bl" aria-hidden="true"></span>
+                        <span class="bracket br" aria-hidden="true"></span>
+                    </div>
+
+                    <p class="qr-caption">Scan to open sqpAI<span>Sleep Quality Prediction AI</span></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GLOBAL FOOTER WITH DISCLAIMER -->
+    <footer>
+        <p class="disclaimer"><strong>Medical Disclaimer:</strong> sqpAI is an exploratory machine learning diagnostic model intended strictly for informational, educational, and assessment estimates. This engine does not constitute medical advice, diagnostics, or therapeutic recommendations. Always consult a qualified medical physician or healthcare provider regarding any sleep disorders or chronic conditions.</p>
+    </footer>
+
+    <script>
+        const QR_LINK = "https://scan.page/p/oP2jAJ";
+        const statusEl = document.getElementById('copyStatus');
+
+        // --- COPY LINK ---
+        document.getElementById('copyBtn').addEventListener('click', async () => {
+            try {
+                await navigator.clipboard.writeText(QR_LINK);
+                statusEl.textContent = "✓ Link copied to clipboard";
+            } catch (e) {
+                statusEl.textContent = QR_LINK;
+            }
+            setTimeout(() => { statusEl.textContent = ""; }, 3000);
+        });
+
+        // --- DOWNLOAD QR AS PNG (rendered from the vector, so it stays sharp) ---
+        document.getElementById('downloadBtn').addEventListener('click', () => {
+            const svg = document.getElementById('qrSvg').cloneNode(true);
+            svg.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+            svg.setAttribute('width', '1024');
+            svg.setAttribute('height', '1024');
+            svg.querySelector('.modules').setAttribute('fill', '#0B0F19');
+            const blob = new Blob([new XMLSerializer().serializeToString(svg)], { type: 'image/svg+xml' });
+            const url = URL.createObjectURL(blob);
+            const img = new Image();
+            img.onload = () => {
+                const c = document.createElement('canvas');
+                c.width = c.height = 1024;
+                const cx = c.getContext('2d');
+                cx.imageSmoothingEnabled = false;
+                cx.drawImage(img, 0, 0, 1024, 1024);
+                URL.revokeObjectURL(url);
+                const a = document.createElement('a');
+                a.download = 'sqpai-qr-code.png';
+                a.href = c.toDataURL('image/png');
+                a.click();
+                statusEl.textContent = "✓ QR code downloaded";
+                setTimeout(() => { statusEl.textContent = ""; }, 3000);
+            };
+            img.src = url;
+        });
+
+        // --- TWINKLING STARFIELD ---
+        const sc = document.getElementById('stars');
+        const sx = sc.getContext('2d');
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let stars = [];
+
+        function initStars() {
+            sc.width = window.innerWidth;
+            sc.height = window.innerHeight;
+            const count = Math.floor((sc.width * sc.height) / 9000);
+            stars = Array.from({ length: count }, () => ({
+                x: Math.random() * sc.width,
+                y: Math.random() * sc.height,
+                r: Math.random() * 1.2 + 0.2,
+                phase: Math.random() * Math.PI * 2,
+                speed: Math.random() * 0.02 + 0.005,
+                blue: Math.random() < 0.25
+            }));
+        }
+
+        function drawStars() {
+            sx.clearRect(0, 0, sc.width, sc.height);
+            stars.forEach(s => {
+                s.phase += s.speed;
+                const a = 0.25 + 0.45 * (0.5 + 0.5 * Math.sin(s.phase));
+                sx.beginPath();
+                sx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                sx.fillStyle = s.blue ? `rgba(56, 189, 248, ${a})` : `rgba(243, 244, 246, ${a * 0.8})`;
+                sx.fill();
+            });
+            if (!reduceMotion) requestAnimationFrame(drawStars);
+        }
+
+        initStars();
+        drawStars();
+        window.addEventListener('resize', () => { initStars(); if (reduceMotion) drawStars(); });
+    </script>
+</body>
+</html>
